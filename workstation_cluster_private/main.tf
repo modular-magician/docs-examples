@@ -28,6 +28,7 @@ resource "google_workstations_workstation_cluster" "default" {
 
   workstation_authorization_url = "https://console.cloud.google.com/workstations/auth"
   workstation_launch_url        = "https://console.cloud.google.com/workstations/launch"
+  console_base_url              = "https://console.cloud.google.com"
 
   labels = {
     "label" = "key"
