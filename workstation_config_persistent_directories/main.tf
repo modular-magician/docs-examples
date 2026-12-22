@@ -54,6 +54,8 @@ resource "google_workstations_workstation_config" "default" {
     gce_pd {
       source_snapshot = google_compute_snapshot.my_source_snapshot.id
       reclaim_policy  = "DELETE"
+      archive_timeout = "3600s"
+      max_size_gb     = 500
     }
   }
 }
