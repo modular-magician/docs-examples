@@ -15,5 +15,5 @@ resource "google_secret_manager_secret_version" "secret-version-base64-write-onl
 
   is_secret_data_base64 = true
   secret_data_wo_version = 1
-  secret_data_wo = filebase64("secret-data-base64-write-only.pfx-${local.name_suffix}")
+  secret_data_wo = filebase64("../../test-fixtures/binary-file.pfx")
 }
