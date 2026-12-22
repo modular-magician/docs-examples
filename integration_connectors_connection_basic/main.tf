@@ -4,6 +4,7 @@ data "google_project" "test_project" {
 resource "google_integration_connectors_connection" "pubsubconnection" {
   name     = "test-pubsub-${local.name_suffix}"
   location = "us-central1"
+  service_account = "${data.google_project.test_project.number}-compute@developer.gserviceaccount.com"
   connector_version = "projects/${data.google_project.test_project.project_id}/locations/global/providers/gcp/connectors/pubsub/versions/1"
   description = "tf created description"
   config_variable {
