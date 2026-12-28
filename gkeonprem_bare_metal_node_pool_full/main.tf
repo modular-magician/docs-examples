@@ -86,5 +86,16 @@ resource "google_gkeonprem_bare_metal_node_pool" "nodepool-full" {
       value = "test-value"
       effect = "NO_EXECUTE"
     }
+    kubelet_config {
+      registry_pull_qps = 10
+      registry_burst = 12
+      serialize_image_pulls_disabled = true
+    }
+  }
+  upgrade_policy {
+    parallel_upgrade_config {
+      concurrent_nodes = 2
+      minimum_available_nodes = 1
+    }
   }
 }
