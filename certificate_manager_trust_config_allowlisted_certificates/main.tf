@@ -4,10 +4,10 @@ resource "google_certificate_manager_trust_config" "default" {
   location = "global"
 
   allowlisted_certificates  {
-    pem_certificate = file("test-fixtures/cert.pem") 
+    pem_certificate = file("../../test-fixtures/cert.pem") 
   }
   allowlisted_certificates  {
-    pem_certificate = file("test-fixtures/cert2.pem") 
+    pem_certificate = file("../../test-fixtures/cert2.pem") 
   }
   
   labels = {
