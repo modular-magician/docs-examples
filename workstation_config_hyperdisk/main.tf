@@ -55,9 +55,12 @@ resource "google_workstations_workstation_config" "default" {
   persistent_directories {
     mount_path = "/home"
     gce_hd {
-      size_gb         = 200
-      reclaim_policy  = "DELETE"
-      archive_timeout = "3600s"
+      size_gb                = 200
+      reclaim_policy         = "DELETE"
+      archive_timeout        = "3600s"
+      max_size_gb            = 500
+      provisioned_iops       = 3000
+      provisioned_throughput = 140
     }
   }
 }
