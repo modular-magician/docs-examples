@@ -13,8 +13,9 @@ resource "google_compute_url_map" "urlmap" {
     default_service = google_compute_backend_service.default.id
 
     route_rules {
-      priority = 1
-      service = google_compute_backend_service.service-a.id
+      priority    = 1
+      description = "route rule for service a"
+      service     = google_compute_backend_service.service-a.id
       match_rules {
         prefix_match = "/"
         ignore_case = true
