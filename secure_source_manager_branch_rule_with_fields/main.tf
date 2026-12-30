@@ -20,11 +20,15 @@ resource "google_secure_source_manager_branch_rule" "default" {
     location = google_secure_source_manager_repository.repository.location
     repository_id = google_secure_source_manager_repository.repository.repository_id
     include_pattern = "test"
-    minimum_approvals_count   = 2
-    minimum_reviews_count     = 2
-    require_comments_resolved = true
-    require_linear_history    = true
-    require_pull_request      = true
-    disabled = false
-    allow_stale_reviews = false
+    minimum_approvals_count     = 2
+    minimum_reviews_count       = 2
+    require_code_owner_approval = true
+    require_comments_resolved   = true
+    require_linear_history      = true
+    require_pull_request        = true
+    disabled                    = false
+    allow_stale_reviews         = false
+    required_status_checks {
+        context = "ci/test"
+    }
 }
