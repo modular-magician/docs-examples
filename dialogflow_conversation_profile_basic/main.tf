@@ -16,8 +16,10 @@ resource "google_dialogflow_conversation_profile" "basic_profile" {
     }
   }
   stt_config {
-    use_gemini_asr = true
-    profanity_filter = true
+    use_gemini_asr                    = true
+    profanity_filter                  = true
+    disable_interim_input_transcripts = true
+    phrase_sets                       = ["projects/${google_dialogflow_agent.basic_agent.id}/locations/global/phraseSets/phrase-set-1"]
     gemini_asr_config {
       silence_duration_ms         = 1000
       prefix_padding_ms           = 500
