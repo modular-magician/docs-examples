@@ -1,0 +1,11 @@
+resource "google_discovery_engine_data_store" "infobot_faq" {
+  location                     = "global"
+  data_store_id                = "data-store-id-${local.name_suffix}"
+  display_name                 = "tf-test-infobot-faq-datastore"
+  industry_vertical            = "GENERIC"
+  content_config               = "NO_CONTENT"
+  solution_types               = ["SOLUTION_TYPE_SEARCH"]
+  create_advanced_site_search  = false
+  skip_default_schema_creation = false
+  is_infobot_faq_data_store    = true
+}
