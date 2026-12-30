@@ -5,6 +5,6 @@ resource "google_secret_manager_regional_secret" "secret-basic" {
 
 resource "google_secret_manager_regional_secret_version" "regional_secret_version_base64" {
   secret = google_secret_manager_regional_secret.secret-basic.id
-  secret_data = filebase64("secret-data.pfx-${local.name_suffix}")
+  secret_data = filebase64("../../test-fixtures/binary-file.pfx")
   is_secret_data_base64 = true
 }
