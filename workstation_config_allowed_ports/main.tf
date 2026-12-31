@@ -1,5 +1,7 @@
+data "google_project" "project" {}
+
 resource "google_tags_tag_key" "tag_key1" {
-  parent     = "organizations/123456789-${local.name_suffix}"
+  parent     = data.google_project.project.id
   short_name = "keyname-${local.name_suffix}"
 }
 
