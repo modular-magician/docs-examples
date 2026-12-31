@@ -4,7 +4,7 @@ resource "google_compute_region_security_policy" "region-sec-policy-with-rules" 
   type        = "CLOUD_ARMOR"
 
   rules {
-    action   = "deny"
+    action   = "deny(403)"
     priority = "1000"
     match {
       expr {
@@ -14,7 +14,7 @@ resource "google_compute_region_security_policy" "region-sec-policy-with-rules" 
   }
 
   rules {
-    action   = "deny"
+    action   = "deny(403)"
     priority = "2147483647"
     match {
       versioned_expr = "SRC_IPS_V1"
